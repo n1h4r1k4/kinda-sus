@@ -1,4 +1,4 @@
-# Ruko: Pause before you Pay
+# Kinda Sus: your phone catches the scam before you pay
 
 **An Android app that spots a scam while it is happening, on the phone itself, and stops the payment before the money leaves.**
 
@@ -27,11 +27,11 @@ In most of these scams nobody hacks anything. **The victim makes the payment the
 | Spam-call apps | Numbers already reported as spam | New numbers, WhatsApp video calls |
 | Awareness campaigns | People in calm moments | People in panic, on a call, being told to ignore warnings |
 
-**All the evidence of a scam exists in one place only: the victim's phone, at that moment.** Ruko reads it there.
+**All the evidence of a scam exists in one place only: the victim's phone, at that moment.** Kinda Sus reads it there.
 
-## What Ruko does
+## What Kinda Sus does
 
-Ruko runs quietly in the background. It does not look at single transactions. It looks for the **situation** a scam creates:
+Kinda Sus runs quietly in the background. It does not look at single transactions. It looks for the **situation** a scam creates:
 
 | Signal | How the phone knows |
 |---|---|
@@ -42,12 +42,12 @@ Ruko runs quietly in the background. It does not look at single transactions. It
 | A UPI PIN screen appears when you were told you would *receive* money | Text on the payment screen (never the PIN itself) |
 | A large payment to someone you have never paid before | Your own payment history, kept on the phone |
 
-Each signal adds to a risk score. Ruko responds based on the score:
+Each signal adds to a risk score. Kinda Sus responds based on the score:
 
-| Risk | What Ruko does |
+| Risk | What Kinda Sus does |
 |---|---|
 | **Low** | Nothing. No nagging during normal payments. |
-| **Medium** | Shows a banner: *"You're on a call with an unknown number. Real police and banks never ask you to pay on a call."* |
+| **Medium** | Shows a banner: *"Kinda sus. You're on a call with an unknown number. Real police and banks never ask you to pay on a call."* |
 | **High** | **Freezes the payment screen for 15 seconds.** Reads a warning aloud in the user's language, or plays a short voice note recorded by their son or daughter (*"Maa, phone kaat do, yeh fraud hai"*). Shows buttons: *Cut the call* · *Call my family* · *Continue anyway* (unlocks after the countdown). |
 | **Guardian mode** (opt-in, for elders) | A risky payment above a limit the family sets needs a family member to approve it on their own phone. |
 
@@ -68,11 +68,11 @@ flowchart LR
 
 ## What the phone does
 
-| Capability | Use in Ruko |
+| Capability | Use in Kinda Sus |
 |---|---|
 | **On-device AI** | A small text model on the phone flags scam messages in English, Hindi and Hinglish. Gemini Nano is used where the phone supports it. Messages never leave the phone. |
 | **Voice** | Spoken warnings in the user's language. A family member's recorded voice note plays at the pause. |
-| **Phone state and sensors** | Call state, the app on screen, newly installed apps and notifications together tell Ruko what is happening right now. |
+| **Phone state and sensors** | Call state, the app on screen, newly installed apps and notifications together tell Kinda Sus what is happening right now. |
 
 This only works on a phone. A bank server, a website or a smartwatch cannot see the call, the app and the message together.
 
@@ -81,7 +81,7 @@ This only works on a phone. A bank server, a website or a smartwatch cannot see 
 - Everything is read and scored **on the phone**.
 - No messages, contacts or call logs are uploaded.
 - In guardian mode, the only thing sent is a short alert, for example: *"Maa is about to pay ₹48,000 to a new UPI ID while on a call with an unknown number. Approve?"*
-- Ruko never reads or stores the UPI PIN.
+- Kinda Sus never reads or stores the UPI PIN.
 
 ## Feasibility
 
@@ -105,12 +105,12 @@ This only works on a phone. A bank server, a website or a smartwatch cannot see 
 | 4 | Pause screen, guardian mode, family voice note |
 | 5 | Test on real phones, tune false alarms, record the demo |
 
-**Demo:** Two phones. Phone A plays a fake "CBI officer" on a WhatsApp video call and sends an "Aadhaar misuse" SMS. Phone B opens a UPI app to send ₹50,000. Ruko freezes the screen, plays the family member's voice note, and the guardian's phone gets an approval request.
+**Demo:** Two phones. Phone A plays a fake "CBI officer" on a WhatsApp video call and sends an "Aadhaar misuse" SMS. Phone B opens a UPI app to send ₹50,000. Kinda Sus freezes the screen, plays the family member's voice note, and the guardian's phone gets an approval request.
 
 **How we'll measure it:** share of scripted scam flows caught, false alarms during a week of normal use (target: fewer than one a week), and seconds from the risky moment to the pause.
 
 ## Path to scale
 
-- **First:** a free app for families to install on their parents' phones.
-- **Next:** banks and UPI apps can use Ruko's on-device risk signal to slow down a risky payment.
+- **First:** a free app that Gen Z kids set up on their parents' phones in two minutes.
+- **Next:** banks and UPI apps can use the app's on-device risk signal to slow down a risky payment.
 - **Best:** built into the phone's operating system. A phone maker like iQOO can read these signals at system level, with no extra permissions, and ship scam protection to every user out of the box.
